@@ -70,10 +70,7 @@ npx expo install @ajora/notification-tray expo-notifications
   "expo": {
     "plugins": [
       "expo-notifications",
-      [
-        "@ajora/notification-tray",
-        { "images": { "tray_flame": "./assets/flame.png" } }
-      ]
+      ["@ajora/notification-tray", { "images": { "tray_flame": "./assets/flame.png" } }]
     ]
   }
 }
