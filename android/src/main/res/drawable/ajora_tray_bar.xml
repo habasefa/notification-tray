@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+  <item android:id="@android:id/background">
+    <shape android:shape="rectangle">
+      <solid android:color="#40808080" />
+      <corners android:radius="4dp" />
+    </shape>
+  </item>
+  <item android:id="@android:id/progress">
+    <!-- Not a clip, which would cut off the round end. -->
+    <scale android:scaleGravity="start" android:scaleWidth="100%">
+      <shape android:shape="rectangle">
+        <solid android:color="?android:attr/colorAccent" />
+        <corners android:radius="4dp" />
+      </shape>
+    </scale>
+  </item>
+</layer-list>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@+id/ajora_tray_node"
+  android:layout_width="wrap_content"
+  android:layout_height="wrap_content">
+  <FrameLayout
+    android:id="@+id/ajora_tray_size"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content" />
+  <ProgressBar
+    android:id="@+id/ajora_tray_animation"
+    style="@android:style/Widget.ProgressBar"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_alignLeft="@id/ajora_tray_size"
+    android:layout_alignTop="@id/ajora_tray_size"
+    android:layout_alignRight="@id/ajora_tray_size"
+    android:layout_alignBottom="@id/ajora_tray_size"
+    android:importantForAccessibility="no"
+    android:indeterminate="true"
+    android:indeterminateDrawable="@drawable/ajora_animation_tray_blaze" />
+</RelativeLayout>

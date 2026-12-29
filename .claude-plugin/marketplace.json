@@ -1,0 +1,15 @@
+{
+  "name": "ajora",
+  "owner": {
+    "name": "Habtamu Asefa",
+    "url": "https://github.com/habasefa"
+  },
+  "plugins": [
+    {
+      "name": "notification-tray",
+      "source": "./",
+      "description": "Adds custom Android notification designs to Expo apps with @ajora/notification-tray."
+    }
+  ],
+  "description": "Tools for Expo apps by Ajora."
+}

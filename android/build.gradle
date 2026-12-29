@@ -1,0 +1,43 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+def pkg = new groovy.json.JsonSlurper().parse(file('../package.json'))
+
+group = 'io.ajora.notificationtray'
+version = pkg.version
+
+android {
+  namespace "io.ajora.notificationtray"
+  resourcePrefix 'ajora_'
+  defaultConfig {
+    versionCode 1
+    versionName pkg.version
+    testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+  }
+}
+
+// Expo links expo-notifications as a prebuilt library by default, and as a
+// project when the app builds it from source.
+def notificationsProject = findProject(':expo-notifications')
+def notificationsVersion = new groovy.json.JsonSlurper().parseText(
+  new File(['node', '--print', "require.resolve('expo-notifications/package.json')"].execute(null, rootDir).text.trim()).text
+).version
+
+dependencies {
+  implementation notificationsProject ?: "host.exp.exponent:expo.modules.notifications:${notificationsVersion}"
+  implementation 'androidx.core:core-ktx:1.17.0'
+  implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
+  // expo-notifications brings both, in the version it wants.
+  compileOnly 'com.google.firebase:firebase-messaging:25.0.1'
+  compileOnly 'androidx.lifecycle:lifecycle-process:2.9.3'
+
+  testImplementation 'junit:junit:4.13.2'
+  // android.jar only ships stubs of org.json, which throw in unit tests.
+  testImplementation 'org.json:json:20240303'
+
+  androidTestImplementation 'androidx.test:runner:1.6.2'
+  androidTestImplementation 'com.google.firebase:firebase-messaging:25.0.1'
+  androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+}

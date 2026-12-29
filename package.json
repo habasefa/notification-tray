@@ -1,0 +1,87 @@
+{
+  "name": "@ajora/notification-tray",
+  "version": "0.1.0",
+  "description": "Custom notification designs for Expo, sent in a push and drawn natively while the app is closed.",
+  "main": "build/index.js",
+  "types": "build/index.d.ts",
+  "scripts": {
+    "build": "node internal/module_scripts/build.js",
+    "clean": "node internal/module_scripts/clean.js",
+    "lint": "eslint src plugin/src example/App.tsx",
+    "test": "node internal/module_scripts/test.js",
+    "prepare": "node internal/module_scripts/prepare.js && node scripts/mark-esm.mjs",
+    "open:ios": "node internal/module_scripts/open-ios.js",
+    "open:android": "node internal/module_scripts/open-android.js",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p plugin && tsc --noEmit -p example",
+    "fixture": "node scripts/write-fixture.mjs"
+  },
+  "keywords": [
+    "android",
+    "custom-notification",
+    "expo",
+    "expo-notifications",
+    "notification",
+    "notifications",
+    "push-notifications",
+    "react-native",
+    "remoteviews",
+    "server-driven-ui"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/habasefa/notification-tray.git"
+  },
+  "bugs": {
+    "url": "https://github.com/habasefa/notification-tray/issues"
+  },
+  "author": "Habtamu Asefa (https://github.com/habasefa)",
+  "license": "MIT",
+  "homepage": "https://github.com/habasefa/notification-tray#readme",
+  "devDependencies": {
+    "@babel/core": "^7.26.0",
+    "@react-native/jest-preset": "0.88.2",
+    "@types/jest": "^30.0.0",
+    "@types/react": "~19.3.0",
+    "babel-preset-expo": "~58.0.22",
+    "eslint": "~9.39.4",
+    "eslint-config-universe": "^16.1.2",
+    "expo": "^58.0.21",
+    "jest": "^30.0.0",
+    "jest-expo": "~58.0.13",
+    "prettier": "^3.0.0",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "typescript": "~6.0.3",
+    "expo-notifications": "~58.1.7",
+    "@types/node": "^22.19.11"
+  },
+  "jest": {
+    "preset": "jest-expo",
+    "roots": [
+      "<rootDir>/src",
+      "<rootDir>/plugin/src"
+    ]
+  },
+  "peerDependencies": {
+    "expo": ">=58.0.0",
+    "expo-notifications": ">=58.0.0",
+    "react-native": "*"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./build/index.d.ts",
+      "default": "./build/index.js"
+    },
+    "./layouts": {
+      "types": "./build/layouts.d.ts",
+      "default": "./build/layouts.js"
+    },
+    "./app.plugin": "./app.plugin.js",
+    "./app.plugin.js": "./app.plugin.js",
+    "./expo-module.config.json": "./expo-module.config.json",
+    "./package.json": "./package.json"
+  }
+}

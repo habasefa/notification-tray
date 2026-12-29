@@ -1,0 +1,100 @@
+{
+  "v": 1,
+  "fullCard": true,
+  "collapsed": {
+    "row": [
+      {
+        "column": [
+          {
+            "text": "Level 7!",
+            "bold": true,
+            "size": 15,
+            "color": [
+              "#19191b",
+              "#ffffff"
+            ]
+          },
+          {
+            "text": "You are among the first 100 to get here this week.",
+            "size": 13,
+            "color": [
+              "#19191b",
+              "#ffffff"
+            ]
+          }
+        ],
+        "flex": true
+      },
+      {
+        "space": 8
+      },
+      {
+        "image": "tray_blaze",
+        "size": 40
+      }
+    ],
+    "background": [
+      "#ffffff",
+      "#000000"
+    ],
+    "padding": [
+      16,
+      4
+    ]
+  },
+  "expanded": {
+    "column": [
+      {
+        "row": [
+          {
+            "column": [
+              {
+                "row": [
+                  {
+                    "text": "Level 7!",
+                    "bold": true,
+                    "size": 22,
+                    "lines": 2,
+                    "color": [
+                      "#19191b",
+                      "#ffffff"
+                    ],
+                    "flex": true
+                  }
+                ]
+              },
+              {
+                "space": 4
+              },
+              {
+                "text": "You are among the first 100 to get here this week.",
+                "size": 14,
+                "lines": 3,
+                "color": [
+                  "#19191b",
+                  "#ffffff"
+                ]
+              }
+            ],
+            "flex": true
+          },
+          {
+            "space": 8
+          },
+          {
+            "image": "tray_blaze",
+            "size": 100
+          }
+        ]
+      }
+    ],
+    "background": [
+      "#ffffff",
+      "#000000"
+    ],
+    "padding": [
+      16,
+      14
+    ]
+  }
+}

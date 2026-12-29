@@ -1,0 +1,11 @@
+{
+  "name": "notification-tray",
+  "description": "Adds custom Android notification designs to Expo apps with @ajora/notification-tray.",
+  "author": {
+    "name": "Habtamu Asefa",
+    "url": "https://github.com/habasefa"
+  },
+  "homepage": "https://github.com/habasefa/notification-tray#readme",
+  "repository": "https://github.com/habasefa/notification-tray",
+  "license": "MIT"
+}

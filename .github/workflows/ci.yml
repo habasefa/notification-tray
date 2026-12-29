@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  typescript:
+    name: TypeScript
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run prepare
+      - run: npm ci --ignore-scripts
+        working-directory: example
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - name: Check that the test layout is up to date
+        run: npm run fixture && git diff --exit-code android/src/androidTest/assets
+      - name: Load the server entry the way a Node server does
+        run: |
+          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP"
+          mkdir "$RUNNER_TEMP/server" && cd "$RUNNER_TEMP/server" && npm init -y > /dev/null
+          npm install --legacy-peer-deps --omit=peer ../ajora-notification-tray-*.tgz
+          node -e "import('@ajora/notification-tray/layouts').then((m) => { if (typeof m.streakLayout !== 'function') process.exit(1) })"
+
+  android:
+    name: Android ${{ matrix.api }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest supported, the last that lets a layout own the card, the first that does not, and a recent one.
+        api: [24, 30, 31, 36]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci --ignore-scripts && npm run prepare
+      - run: npm ci --ignore-scripts && npx expo prebuild --platform android --no-install
+        working-directory: example
+      - name: Unit tests and build
+        run: ./gradlew :ajora-notification-tray:testDebugUnitTest :ajora-notification-tray:assembleDebugAndroidTest -PreactNativeArchitectures=x86_64
+        working-directory: example/android
+      - name: Allow the emulator to use the processor's virtualization
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Tests on a device
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: ${{ matrix.api == 36 && 'google_apis' || 'default' }}
+          working-directory: example/android
+          script: ./gradlew :ajora-notification-tray:connectedDebugAndroidTest -PreactNativeArchitectures=x86_64 -Pandroid.testInstrumentationRunnerArguments.class=io.ajora.notificationtray.TrayRendererTest,io.ajora.notificationtray.FirebaseMessageTest

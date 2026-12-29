@@ -1,0 +1,23 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <application>
+    <!-- expo-notifications sends its work to the highest-priority receiver of
+         this action, and registers its own at -1 so that it can be replaced.
+         Boot and package-replaced events stay with the original receiver. -->
+    <receiver
+      android:name=".TrayNotificationsService"
+      android:enabled="true"
+      android:exported="false">
+      <intent-filter android:priority="0">
+        <action android:name="expo.modules.notifications.NOTIFICATION_EVENT" />
+      </intent-filter>
+    </receiver>
+    <!-- Firebase also uses the highest priority. expo-notifications has -1. -->
+    <service
+      android:name=".TrayMessagingService"
+      android:exported="false">
+      <intent-filter android:priority="0">
+        <action android:name="com.google.firebase.MESSAGING_EVENT" />
+      </intent-filter>
+    </service>
+  </application>
+</manifest>
