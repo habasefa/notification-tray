@@ -38,6 +38,10 @@ class TrayRendererTest {
 
   private fun layout(collapsed: String, rest: String = "") = JSONObject("""{"v":1,"collapsed":$collapsed$rest}""")
 
+  /** Plays animations even where the device's settings turn them off, as on many test devices. */
+  private fun play(collapsed: String) =
+    runBlocking { TrayRenderer(context, animates = true).apply(TraySpec.parse(layout(collapsed)), standard()) }
+
   private fun inflate(notification: Notification, expanded: Boolean = false): View {
     lateinit var view: View
     InstrumentationRegistry.getInstrumentation().runOnMainSync {
@@ -255,7 +259,7 @@ class TrayRendererTest {
 
   @Test
   fun plays_an_animation_at_the_size_of_the_layout() {
-    val view = inflate(draw(layout("""{"row":[{"image":"tray_blaze","size":44,"label":"A flame"}]}""")))
+    val view = inflate(play("""{"row":[{"image":"tray_blaze","size":44,"label":"A flame"}]}"""))
     val animation = view.all<ProgressBar>().single()
     val size = 44 * context.resources.displayMetrics.density
     assertEquals(size, animation.width.toFloat(), 1f)
@@ -283,7 +287,7 @@ class TrayRendererTest {
 
   @Test
   fun tints_an_animation_or_keeps_it_still() {
-    val view = inflate(draw(layout("""{"image":"tray_blaze","tint":"#ff0000"}""")))
+    val view = inflate(play("""{"image":"tray_blaze","tint":"#ff0000"}"""))
     if (Build.VERSION.SDK_INT >= 31) {
       assertEquals(Color.RED, view.all<ProgressBar>().single().indeterminateTintList?.defaultColor)
     } else {
